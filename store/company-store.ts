@@ -1,0 +1,55 @@
+import { CompanyState } from "@/types/company-types";
+import { create } from "zustand";
+import { devtools, subscribeWithSelector } from "zustand/middleware";
+
+export const useCompanyStore = create<CompanyState>()(
+  subscribeWithSelector(
+    devtools(
+      (set) => ({
+        businessName: "",
+        type: "",
+        address1: "",
+        address2: "",
+        city: "",
+        state: "",
+        zip: "",
+        isHydrating: true,
+        isHydrated: false,
+        errors: {},
+
+        setField: (key, value) =>
+          set(
+            (state) => {
+              return {
+                [key]: value,
+                errors: { ...state.errors, [key]: "" }, // Se borra el error si el usuario reescribe, pero mantiene el resto
+              };
+            },
+            false,
+            `company/setField/${key}`
+          ),
+
+        setError: (key, message) =>
+          set((state) => ({
+            errors: { ...state.errors, [key]: message },
+          })),
+
+        hydrate: (data) => {
+          set(
+            {
+              ...data,
+              isHydrated: true,
+              isHydrating: false,
+            },
+            false,
+            "company/hydrate"
+          );
+        },
+
+        setIsHydrating: (value) =>
+          set({ isHydrating: value }, false, "company/setIsHydrating"),
+      }),
+      { name: "company-store" }
+    )
+  )
+);

@@ -1,0 +1,67 @@
+import styled from "styled-components";
+
+export const FormContainer = styled.form`
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 410px;
+  height: 502px;
+`;
+
+export const Label = styled.label`
+  font-weight: 500;
+  font-size: 18px;
+  color: #404d61;
+`;
+
+export const FormField = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+export const Input = styled.input<{ $error?: boolean }>`
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid ${({ $error }) => ($error ? "#dc2626" : "#e5e7eb")};
+  background: white;
+  font-size: 14px;
+
+  &:focus {
+    outline: none;
+    border-color: ${({ $error }) => ($error ? "#dc2626" : "#4f46e5")};
+    box-shadow: ${({ $error }) =>
+      $error ? "0 0 0 1px #dc2626" : "0 0 0 1px #4f46e5"};
+  }
+`;
+
+export const Select = styled.select<{ $error?: boolean }>`
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid ${({ $error }) => ($error ? "#dc2626" : "#e5e7eb")};
+  background: white;
+  font-size: 14px;
+  color: #000;
+
+  &:invalid {
+    color: #757d8a; //placeholder
+  }
+
+  &:focus {
+    outline: none;
+    border-color: ${({ $error }) => ($error ? "#dc2626" : "#4f46e5")};
+    box-shadow: ${({ $error }) =>
+      $error ? "0 0 0 1px #dc2626" : "0 0 0 1px #4f46e5"};
+  }
+
+  option {
+    color: #000;
+  }
+`;
+
+export const GridTwo = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+`;
