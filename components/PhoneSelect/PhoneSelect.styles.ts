@@ -1,19 +1,20 @@
 import styled from "styled-components";
 
-export const Wrapper = styled.div`
+export const Wrapper = styled.div<{ $error?: boolean }>`
   position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
 
   padding: 10px 14px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid ${({ $error }) => ($error ? "#dc2626" : "#e5e7eb")};
   border-radius: 6px;
   background: white;
 
   &:focus-within {
-    border-color: #4f46e5;
-    box-shadow: 0 0 0 1px #4f46e5;
+    border-color: ${({ $error }) => ($error ? "#dc2626" : "#4f46e5")};
+    box-shadow: ${({ $error }) =>
+      $error ? "0 0 0 1px #dc2626" : "0 0 0 1px #4f46e5"};
   }
 `;
 

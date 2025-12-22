@@ -21,4 +21,5 @@ export interface CompanyState extends CompanyDataType {
   setError: (key: keyof CompanyDataType, message: string) => void;
   hydrate: (data: CompanyDataType) => void;
   setIsHydrating: (value: boolean) => void;
+  reset: () => void;
 }

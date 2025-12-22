@@ -4,8 +4,6 @@ export const FormContainer = styled.form`
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: 410px;
-  height: 502px;
 `;
 
 export const SectionTitle = styled.h2`
@@ -28,6 +26,8 @@ export const Label = styled.label`
 `;
 
 export const Input = styled.input<{ $error?: boolean }>`
+  width: 100%;
+  box-sizing: border-box;
   padding: 10px 14px;
   border-radius: 6px;
   border: 1px solid ${({ $error }) => ($error ? "#dc2626" : "#e5e7eb")};
@@ -44,6 +44,7 @@ export const Input = styled.input<{ $error?: boolean }>`
 
 export const Select = styled.select<{ $error?: boolean }>`
   width: 100%;
+  box-sizing: border-box;
   padding: 10px 14px;
   border-radius: 6px;
   border: 1px solid ${({ $error }) => ($error ? "#dc2626" : "#e5e7eb")};

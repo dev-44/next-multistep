@@ -37,6 +37,19 @@ export const useContactStore = create<ContactState>()(
             ),
           setIsHydrating: (value) =>
             set({ isHydrating: value }, false, "contact/isHydrating"),
+          reset: () =>
+            set(
+              (state) => ({
+                ...state,
+                firstName: "",
+                lastName: "",
+                email: "",
+                phone: "",
+                errors: {},
+              }),
+              false,
+              "contact/reset"
+            ),
         }),
         { name: "contact-store" }
       )

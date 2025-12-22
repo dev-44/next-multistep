@@ -2,15 +2,12 @@ import styled from "styled-components";
 
 export const LayoutWrapper = styled.div`
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto auto;
   width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 16px;
+  padding: 24px 6px;
 
-  @media (min-width: 1024px) {
-    padding: 32px;
-    gap: 48px;
+  @media (min-width: 768px) {
+    grid-template-columns: 0.2fr 1fr;
   }
 `;
 
@@ -18,14 +15,16 @@ export const SidebarWrapper = styled.aside`
   display: flex;
   flex-direction: column;
   width: 33px; /* Mobile: sidebar delgado */
-  margin: 0 32px 0 8px;
+  margin-right: 10px;
 
   @media (min-width: 768px) {
+    padding: 0 30px;
     width: 200px; /* Desktop: sidebar completo */
   }
 `;
 
 export const FormWrapper = styled.div`
-  width: 410px;
-  max-width: 600px;
+  @media (min-width: 420px) {
+    max-width: 410px;
+  }
 `;

@@ -1,7 +1,6 @@
 "use client";
 
 import { useStepsStore } from "@/store/steps-store";
-// import { StepsType } from "@/types/step-types";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
@@ -14,25 +13,21 @@ export const STEP_PATH: Record<number, string> = {
 export const STEP_ORDER = [1, 2, 3];
 
 export function StepsHydrator() {
-  // const hydrate = useStepsStore((s) => s.hydrate);
   const isHydrated = useStepsStore((s) => s.isHydrated);
   const completedSteps = useStepsStore((s) => s.completedSteps);
+  const isRedirecting = useStepsStore((s) => s.isRedirecting);
   const setRedirecting = useStepsStore((s) => s.setRedirecting);
+  const setIsSuccess = useStepsStore((s) => s.setIsSuccess);
 
   const pathname = usePathname();
   const router = useRouter();
   const hasRedirected = useRef(false);
 
-  // 1️⃣ Hidratar store
-  // useEffect(() => {
-  //   if (!isHydrated) hydrate(initial);
-  // }, [initial, isHydrated, hydrate]);
-
-  // 2️⃣ Navegación automática post-hidratación
+  // Navegación automática post-hidratación
   useEffect(() => {
     if (!isHydrated) return;
     if (hasRedirected.current) {
-      setRedirecting(false);
+      if (isRedirecting) setRedirecting(false);
       return;
     }
 
@@ -68,8 +63,11 @@ export function StepsHydrator() {
       setRedirecting(true);
       hasRedirected.current = true;
       router.replace(STEP_PATH[nextIncompleteStep]);
+    } else {
+      // Actualizacion de proceso finalizado
+      setIsSuccess(true);
     }
-  }, [isHydrated, completedSteps, pathname]);
+  }, [isHydrated, completedSteps, pathname, router, setRedirecting]);
 
   return null;
 }

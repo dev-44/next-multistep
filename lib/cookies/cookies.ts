@@ -1,8 +1,7 @@
 import { cookies } from "next/headers";
 import { CompanyDataType } from "@/types/company-types";
 import { ContactDataType } from "@/types/contact-types";
-
-const STEP_COOKIE = "steps";
+import { COMPANY_COOKIE, CONTACT_COOKIE, STEP_COOKIE } from "@/utils/constants";
 
 export async function getStepsCookie() {
   try {
@@ -13,8 +12,6 @@ export async function getStepsCookie() {
     return {};
   }
 }
-
-const COMPANY_COOKIE = "company-data";
 
 export async function getCompanyCookie(): Promise<CompanyDataType | null> {
   const raw = (await cookies()).get(COMPANY_COOKIE)?.value;
@@ -27,8 +24,6 @@ export async function getCompanyCookie(): Promise<CompanyDataType | null> {
     return null;
   }
 }
-
-const CONTACT_COOKIE = "contact-cookie";
 
 export async function getContactCookie(): Promise<ContactDataType | null> {
   const raw = (await cookies()).get(CONTACT_COOKIE)?.value;

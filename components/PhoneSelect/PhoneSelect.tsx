@@ -14,6 +14,7 @@ import {
 } from "./PhoneSelect.styles";
 import Image from "next/image";
 import { useContactStore } from "@/store/contact-store";
+import { FieldError } from "../FieldError";
 
 type ItemType = {
   name: string;
@@ -24,6 +25,7 @@ type ItemType = {
 export default function PhoneSelect() {
   const phone = useContactStore((state) => state.phone);
   const setField = useContactStore((state) => state.setField);
+  const errors = useContactStore((state) => state.errors);
 
   const [open, setOpen] = useState(false);
   const [country, setCountry] = useState(phones[0]);
@@ -57,44 +59,47 @@ export default function PhoneSelect() {
   };
 
   return (
-    <Wrapper>
-      {/* FLAG */}
-      <Flag src={country.flag_url} alt={country.name} />
+    <>
+      <Wrapper $error={!!errors?.phone}>
+        {/* FLAG */}
+        <Flag src={country.flag_url} alt={country.name} />
 
-      {/* PREFIX + CARET */}
-      <PrefixContainer onClick={() => setOpen((o) => !o)}>
-        <PrefixText>{country.phone_code}</PrefixText>
-        <Caret>▼</Caret>
-      </PrefixContainer>
+        {/* PREFIX + CARET */}
+        <PrefixContainer onClick={() => setOpen((o) => !o)}>
+          <PrefixText>{country.phone_code}</PrefixText>
+          <Caret>▼</Caret>
+        </PrefixContainer>
 
-      {/* PHONE INPUT */}
-      <PhoneInput
-        type="tel"
-        placeholder="(555) 000-0000"
-        value={phone}
-        name="phone"
-        id="phone"
-        onChange={handleChange}
-      />
+        {/* PHONE INPUT */}
+        <PhoneInput
+          type="tel"
+          placeholder="(555) 000-0000"
+          value={phone}
+          name="phone"
+          id="phone"
+          onChange={handleChange}
+        />
 
-      {/* DROPDOWN */}
-      {open && (
-        <Dropdown>
-          {phones.map((item) => (
-            <Option key={item.name} onClick={() => handleSelect(item)}>
-              <Image
-                src={item.flag_url}
-                alt={item.name}
-                width={24}
-                height={16}
-              />
-              <span>
-                {item.name} {item.phone_code}
-              </span>
-            </Option>
-          ))}
-        </Dropdown>
-      )}
-    </Wrapper>
+        {/* DROPDOWN */}
+        {open && (
+          <Dropdown>
+            {phones.map((item) => (
+              <Option key={item.name} onClick={() => handleSelect(item)}>
+                <Image
+                  src={item.flag_url}
+                  alt={item.name}
+                  width={24}
+                  height={16}
+                />
+                <span>
+                  {item.name} {item.phone_code}
+                </span>
+              </Option>
+            ))}
+          </Dropdown>
+        )}
+      </Wrapper>
+      {errors?.phone && <FieldError errors={errors} field="phone" />}
+    </>
   );
 }

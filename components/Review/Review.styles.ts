@@ -6,7 +6,7 @@ export const MainContainer = styled.div`
   flex-direction: column;
   gap: 40px;
   width: 410px;
-  height: 502px;
+  /* height: 502px; */
 `;
 
 export const SectionContainer = styled.div`
@@ -63,4 +63,21 @@ export const AddressData = styled.div`
   display: flex;
   flex-direction: column;
   gap: 10px;
+`;
+
+export const ButtonPrimary = styled.button`
+  margin-top: 12px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background: #4338ca;
+  }
 `;

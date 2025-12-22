@@ -6,6 +6,7 @@ import {
   getStepsCookie,
 } from "@/lib/cookies/cookies";
 import GlobalStoresHydrator from "@/components/GlobalStoreHydrator/GlobalStoreHydrator";
+import { FormHeader } from "@/components/FormHeader";
 
 type NewCompanyLayoutProps = {
   children: React.ReactNode;
@@ -20,12 +21,9 @@ export default async function NewCompanyLayout({
     getStepsCookie(),
   ]);
 
-  // return (
-  //   <MultiStepLayout stepsCookie={stepsCookie}>{children}</MultiStepLayout>
-  // );
-
   return (
     <GlobalStoresHydrator company={company} contact={contact} steps={steps}>
+      <FormHeader />
       <MultiStepLayout>{children}</MultiStepLayout>
     </GlobalStoresHydrator>
   );

@@ -17,7 +17,7 @@ export const Label = styled.label`
 export const FormField = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 `;
 
 export const Input = styled.input<{ $error?: boolean }>`
@@ -63,5 +63,11 @@ export const Select = styled.select<{ $error?: boolean }>`
 export const GridTwo = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 12px;
+`;
+
+export const FieldAndError = styled.div`
+  display: flex;
+  flex-direction: column;
   gap: 12px;
 `;

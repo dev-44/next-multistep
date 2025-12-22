@@ -7,7 +7,7 @@ export const SidebarContainer = styled.div`
   gap: 16px;
 `;
 
-export const Step = styled(Link)<{ $active?: boolean }>`
+export const Step = styled(Link)<{ $active?: boolean; $disabled: boolean }>`
   display: flex;
   align-items: center;
   gap: 12px;
@@ -38,4 +38,7 @@ export const Step = styled(Link)<{ $active?: boolean }>`
       font-size: 14px;
     }
   }
+
+  pointer-events: ${({ $disabled }) => ($disabled ? "none" : "auto")};
+  cursor: ${({ $disabled }) => ($disabled ? "not-allowed" : "pointer")};
 `;

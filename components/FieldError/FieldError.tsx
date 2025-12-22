@@ -1,19 +1,20 @@
 "use client";
 
-import { useCompanyStore } from "@/store/company-store";
-
 import { Wrapper } from "./FieldError.styles";
 import Image from "next/image";
-import { CompanyDataType } from "@/types/company-types";
 
-export default function FieldError({
+type FormErrors<T> = Partial<Record<keyof T, string>>;
+
+type FieldErrorProps<T extends object> = {
+  errors?: FormErrors<T>;
+  field: keyof T;
+};
+
+export default function FieldError<T extends object>({
+  errors,
   field,
-}: {
-  field: keyof CompanyDataType;
-}) {
-  const error = useCompanyStore((s) => s.errors?.[field] ?? "");
-  console.log("Esto es Field Error");
-  console.log(error);
+}: FieldErrorProps<T>) {
+  const error = errors?.[field];
 
   if (!error) return null;
 

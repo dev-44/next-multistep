@@ -3,6 +3,8 @@
 import { CompanyDataType } from "@/types/company-types";
 import { cookies } from "next/headers";
 
+const ZIP_REGEX = /^\d{5}$/;
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function submitCompanyData(prevState: any, formData: FormData) {
   const data: CompanyDataType = {
@@ -18,8 +20,6 @@ export async function submitCompanyData(prevState: any, formData: FormData) {
   const { businessName, type, address1, city, state, zip } = data;
 
   const errors: Partial<Record<keyof CompanyDataType, string>> = {};
-
-  const ZIP_REGEX = /^\d{5}$/;
 
   if (!businessName || businessName.trim().length === 0)
     errors.businessName = "Business Name is required";

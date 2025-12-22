@@ -7,7 +7,6 @@ import {
   SidebarWrapper,
 } from "@/components/MultiStepLayout/MultiStepLayout.styles";
 import React from "react";
-import { StepsType } from "@/types/step-types";
 import { StepsHydrator } from "../StepsHydrator/StepsHydrator";
 
 type MultiStepLayoutProps = {

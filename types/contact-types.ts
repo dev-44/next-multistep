@@ -18,4 +18,5 @@ export interface ContactState extends ContactDataType {
   setError: (key: keyof ContactDataType, message: string) => void;
   hydrate: (data: ContactDataType) => void;
   setIsHydrating: (value: boolean) => void;
+  reset: () => void;
 }

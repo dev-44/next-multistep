@@ -45,17 +45,26 @@ export default function SidebarMenu() {
 
   return (
     <SidebarContainer>
-      {steps.map((step) => (
-        <Step key={step.number} href={step.path} $active={step.active}>
-          {completedSteps[step.number] && !step.active ? (
-            <Image src={imagePath} alt="Check Icon" width={26} height={26} />
-          ) : (
-            <div className="number">{step.number}</div>
-          )}
+      {steps.map((step) => {
+        const isReview = step.path === "/review";
 
-          <span className="label">{step.label}</span>
-        </Step>
-      ))}
+        return (
+          <Step
+            key={step.number}
+            href={step.path !== "/review" ? step.path : "#"}
+            $active={step.active}
+            $disabled={isReview}
+          >
+            {completedSteps[step.number] && (!step.active || isReview) ? (
+              <Image src={imagePath} alt="Check Icon" width={26} height={26} />
+            ) : (
+              <div className="number">{step.number}</div>
+            )}
+
+            <span className="label">{step.label}</span>
+          </Step>
+        );
+      })}
     </SidebarContainer>
   );
 }

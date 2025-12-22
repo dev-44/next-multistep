@@ -13,7 +13,7 @@ import companyTypes from "@/data/company-types";
 import states from "@/data/states";
 import { useCompanyStore } from "@/store/company-store";
 
-import { useActionState, useEffect } from "react";
+import { startTransition, useActionState, useEffect } from "react";
 import { submitCompanyData } from "@/actions/submitCompanyData";
 import { FieldError } from "../FieldError";
 
@@ -23,10 +23,6 @@ import { useRouter } from "next/navigation";
 import { CompanyDataType } from "@/types/company-types";
 
 const initialState = { ok: false, errors: {} };
-
-// type CompanyFormProps = {
-//   initialData: CompanyDataType | null;
-// };
 
 export default function CompanyForm() {
   const businessName = useCompanyStore((s) => s.businessName);
@@ -39,11 +35,8 @@ export default function CompanyForm() {
   const errors = useCompanyStore((s) => s.errors);
 
   const setField = useCompanyStore((s) => s.setField);
-  const hydrate = useCompanyStore((s) => s.hydrate);
   const isHydrating = useCompanyStore((s) => s.isHydrating);
-  const setIsHydrating = useCompanyStore((s) => s.setIsHydrating);
   const setError = useCompanyStore((s) => s.setError);
-  const isHydrated = useCompanyStore((s) => s.isHydrated);
 
   const setCompletedStep = useStepsStore((s) => s.setCompletedStep);
   const isRedirecting = useStepsStore((s) => s.isRedirecting);
@@ -51,32 +44,6 @@ export default function CompanyForm() {
   const [state, formAction] = useActionState(submitCompanyData, initialState);
 
   const router = useRouter();
-
-  useEffect(() => {
-    // if (!initialData) {
-    //   setIsHydrating(false);
-    //   return;
-    // }
-    // Si YA está hidratado → NO hidratamos de nuevo
-    // if (isHydrated) {
-    //   console.log("Store ya estaba hidratado");
-    //   setIsHydrating(false);
-    //   return;
-    // }
-    // // 2. Suscribo al flag
-    // const unsubscribe = useCompanyStore.subscribe(
-    //   (s) => s.isHydrated,
-    //   () => {
-    //     // 3. cuando cambie, la hidratación terminó
-    //     setIsHydrating(false);
-    //     unsubscribe();
-    //     console.log("Se acabo la hidratacion");
-    //   }
-    // );
-    // console.log("Se dispara la hidratación por PRIMERA VEZ");
-    // hydrate(initialData);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   useEffect(() => {
     if (!state.ok) {
@@ -99,38 +66,17 @@ export default function CompanyForm() {
     return <div style={{ padding: "2rem", textAlign: "center" }}>Loading…</div>;
   }
 
-  /*
-  const handleSubmit = async () => {
-    const data: CompanyDataType = {
-      businessName,
-      type,
-      address1,
-      address2,
-      city,
-      state: stateValue,
-      zip,
-    };
-
-    // const result = await validateCompany(data);
-
-    if (!result.ok && result.errors) {
-      Object.entries(result.errors).forEach(([field, message]) => {
-        setError(field as keyof CompanyDataType, message as string);
-      });
-
-      return;
-    }
-
-    markCompleted(1);
-    const updatedSteps = { ...completedSteps, 1: true };
-    // await saveStepCookie(updatedSteps);
-
-    router.push("/contact");
-  };
-  */
-
   return (
-    <FormContainer action={formAction}>
+    <FormContainer
+      onSubmit={(e) => {
+        e.preventDefault();
+
+        // Previene reset de form en render intermedio
+        startTransition(() => {
+          formAction(new FormData(e.currentTarget));
+        });
+      }}
+    >
       {/* Business Name */}
       <FormField>
         <Label>Business name</Label>
@@ -143,7 +89,9 @@ export default function CompanyForm() {
           onChange={(e) => setField("businessName", e.target.value)}
           $error={!!errors?.businessName}
         />
-        {errors?.businessName && <FieldError field="businessName" />}
+        {errors?.businessName && (
+          <FieldError errors={errors} field="businessName" />
+        )}
       </FormField>
 
       {/* Type */}
@@ -165,7 +113,7 @@ export default function CompanyForm() {
             </option>
           ))}
         </Select>
-        {errors?.type && <FieldError field="type" />}
+        {errors?.type && <FieldError errors={errors} field="type" />}
       </FormField>
 
       {/* Address */}
@@ -180,7 +128,7 @@ export default function CompanyForm() {
           onChange={(e) => setField("address1", e.target.value)}
           required
         />
-        {errors?.address1 && <FieldError field="address1" />}
+        {errors?.address1 && <FieldError errors={errors} field="address1" />}
       </FormField>
 
       <FormField>
@@ -202,42 +150,44 @@ export default function CompanyForm() {
           onChange={(e) => setField("city", e.target.value)}
           required
         />
-        {errors?.city && <FieldError field="city" />}
+        {errors?.city && <FieldError errors={errors} field="city" />}
       </FormField>
 
-      <GridTwo>
-        <FormField>
-          <Select
-            value={stateValue}
-            name="state"
-            onChange={(e) => setField("state", e.target.value)}
-            required
-          >
-            <option value="" disabled hidden>
-              State
-            </option>
-            {states.map((state) => (
-              <option
-                key={state.name}
-                value={state.abbreviation}
-              >{`${state.name}, ${state.abbreviation}`}</option>
-            ))}
-          </Select>
-          {errors?.state && <FieldError field="state" />}
-        </FormField>
+      <FormField>
+        <GridTwo>
+          <FormField>
+            <Select
+              value={stateValue}
+              name="state"
+              onChange={(e) => setField("state", e.target.value)}
+              required
+            >
+              <option value="" disabled hidden>
+                State
+              </option>
+              {states.map((state) => (
+                <option
+                  key={state.name}
+                  value={state.abbreviation}
+                >{`${state.name}, ${state.abbreviation}`}</option>
+              ))}
+            </Select>
+            {errors?.state && <FieldError errors={errors} field="state" />}
+          </FormField>
 
-        <FormField>
-          <Input
-            type="text"
-            placeholder="Zip"
-            name="zip"
-            value={zip}
-            onChange={(e) => setField("zip", e.target.value)}
-            required
-          />
-          {errors?.zip && <FieldError field="zip" />}
-        </FormField>
-      </GridTwo>
+          <FormField>
+            <Input
+              type="text"
+              placeholder="Zip"
+              name="zip"
+              value={zip}
+              onChange={(e) => setField("zip", e.target.value)}
+              required
+            />
+            {errors?.zip && <FieldError errors={errors} field="zip" />}
+          </FormField>
+        </GridTwo>
+      </FormField>
 
       <SubmitButton />
     </FormContainer>
